@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feliz Navidad - Trabajo Final</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(#0b3d91, #0a1f44);
+      font-family: 'Arial', sans-serif;
+      color: white;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    .texto {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 40px;
+      font-weight: bold;
+      text-shadow: 0 0 10px gold, 0 0 20px red;
+      animation: brillo 2s infinite alternate;
+    }
+
+    .subtexto {
+      position: absolute;
+      top: 80px;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      color: #ffd700;
+    }
+
+    @keyframes brillo {
+      from { opacity: 0.7; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="texto">🎄 ¡Feliz Navidad! 🎄</div>
+  <div class="subtexto">Trabajo Final de Programación - Prof. Williams</div>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // ❄️ Nieve
+    const nieve = [];
+    for (let i = 0; i < 150; i++) {
+      nieve.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        v: Math.random() * 1 + 0.5
+      });
+    }
+
+    function dibujarNieve() {
+      ctx.fillStyle = "white";
+      nieve.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+        n.y += n.v;
+        if (n.y > canvas.height) {
+          n.y = -5;
+          n.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    // 🎄 Árbol
+    function dibujarArbol() {
+      const x = canvas.width / 2;
+      const y = canvas.height - 120;
+
+      // Tronco
+      ctx.fillStyle = "#5c3a21";
+      ctx.fillRect(x - 20, y, 40, 60);
+
+      // Hojas
+      ctx.fillStyle = "green";
+      ctx.beginPath();
+      ctx.moveTo(x, y - 160);
+      ctx.lineTo(x - 120, y + 20);
+      ctx.lineTo(x + 120, y + 20);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(x, y - 240);
+      ctx.lineTo(x - 90, y - 60);
+      ctx.lineTo(x + 90, y - 60);
+      ctx.closePath();
+      ctx.fill();
+
+      // Estrella
+      ctx.fillStyle = "gold";
+      ctx.beginPath();
+      ctx.arc(x, y - 260, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 🎁 Regalos
+    function dibujarRegalos() {
+      ctx.fillStyle = "red";
+      ctx.fillRect(50, canvas.height - 90, 60, 60);
+      ctx.fillStyle = "yellow";
+      ctx.fillRect(75, canvas.height - 90, 10, 60);
+      ctx.fillRect(50, canvas.height - 65, 60, 10);
+
+      ctx.fillStyle = "blue";
+      ctx.fillRect(canvas.width - 110, canvas.height - 90, 60, 60);
+      ctx.fillStyle = "white";
+      ctx.fillRect(canvas.width - 85, canvas.height - 90, 10, 60);
+      ctx.fillRect(canvas.width - 110, canvas.height - 65, 60, 10);
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dibujarNieve();
+      dibujarArbol();
+      dibujarRegalos();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  </script>
+</body>
+</html>
